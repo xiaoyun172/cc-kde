@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Convert SVG to PNG</title>
+</head>
+<body>
+    <canvas id="canvas" width="128" height="128" style="display: none;"></canvas>
+    <script>
+        // 读取SVG内容
+        const svgContent = `<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 主渐变：蓝色到金色 -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00D4FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0099CC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 背景渐变 -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f0f1a;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- 发光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 内阴影 -->
+    <filter id="innerShadow">
+      <feOffset dx="0" dy="2"/>
+      <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.3"/>
+      <feComposite in2="offset-blur" operator="in"/>
+      <feMerge> 
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景圆形 -->
+  <circle cx="64" cy="64" r="60" fill="url(#bgGradient)" stroke="url(#mainGradient)" stroke-width="2"/>
+  
+  <!-- 外围装饰环 -->
+  <circle cx="64" cy="64" r="55" fill="none" stroke="url(#mainGradient)" stroke-width="1" opacity="0.6"/>
+  
+  <!-- 主要文字区域背景 -->
+  <rect x="20" y="35" width="88" height="58" rx="8" fill="url(#mainGradient)" opacity="0.1" filter="url(#innerShadow)"/>
+  
+  <!-- "one" 文字 -->
+  <text x="64" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="bold" 
+        text-anchor="middle" fill="url(#mainGradient)" filter="url(#glow)">one</text>
+  
+  <!-- ".1" 文字 -->
+  <text x="64" y="80" font-family="Arial, sans-serif" font-size="32" font-weight="bold" 
+        text-anchor="middle" fill="#FFD700" filter="url(#glow)">.1</text>
+  
+  <!-- 装饰性电路线条 -->
+  <g stroke="url(#mainGradient)" stroke-width="1.5" fill="none" opacity="0.7">
+    <!-- 左侧电路 -->
+    <path d="M15 30 L25 30 L30 35 L35 35"/>
+    <path d="M15 50 L25 50 L30 55 L35 55"/>
+    <path d="M15 70 L25 70 L30 75 L35 75"/>
+    
+    <!-- 右侧电路 -->
+    <path d="M93 35 L98 35 L103 30 L113 30"/>
+    <path d="M93 55 L98 55 L103 50 L113 50"/>
+    <path d="M93 75 L98 75 L103 70 L113 70"/>
+    
+    <!-- 连接点 -->
+    <circle cx="30" cy="35" r="2" fill="#00D4FF"/>
+    <circle cx="30" cy="55" r="2" fill="#0099CC"/>
+    <circle cx="30" cy="75" r="2" fill="#FFD700"/>
+    <circle cx="98" cy="35" r="2" fill="#00D4FF"/>
+    <circle cx="98" cy="55" r="2" fill="#0099CC"/>
+    <circle cx="98" cy="75" r="2" fill="#FFD700"/>
+  </g>
+  
+  <!-- 顶部装饰 -->
+  <path d="M45 20 Q64 15 83 20" stroke="url(#mainGradient)" stroke-width="2" fill="none" opacity="0.8"/>
+  <circle cx="64" cy="18" r="3" fill="#FFD700" filter="url(#glow)"/>
+  
+  <!-- 底部装饰 -->
+  <path d="M45 108 Q64 113 83 108" stroke="url(#mainGradient)" stroke-width="2" fill="none" opacity="0.8"/>
+  <circle cx="64" cy="110" r="3" fill="#00D4FF" filter="url(#glow)"/>
+  
+  <!-- 角落装饰点 -->
+  <circle cx="25" cy="25" r="1.5" fill="#FFD700" opacity="0.8"/>
+  <circle cx="103" cy="25" r="1.5" fill="#00D4FF" opacity="0.8"/>
+  <circle cx="25" cy="103" r="1.5" fill="#00D4FF" opacity="0.8"/>
+  <circle cx="103" cy="103" r="1.5" fill="#FFD700" opacity="0.8"/>
+</svg>
+`;
+        
+        // 创建图像
+        const img = new Image();
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        img.onload = function() {
+            ctx.drawImage(img, 0, 0, 128, 128);
+            
+            // 转换为PNG
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'icon.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                console.log('✅ PNG图标已生成并下载');
+            }, 'image/png');
+        };
+        
+        // 将SVG转换为Data URL
+        const svgBlob = new Blob([svgContent], {type: 'image/svg+xml'});
+        const url = URL.createObjectURL(svgBlob);
+        img.src = url;
+    </script>
+</body>
+</html>

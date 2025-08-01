@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate one.1 Icon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        canvas {
+            border: 2px solid #0099CC;
+            margin: 10px;
+            background: white;
+        }
+        .container {
+            text-align: center;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #0099CC, #FFD700);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 153, 204, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Claude code agent no.1 - one.1 Style Icon Generator</h1>
+        
+        <h2>128x128 Icon</h2>
+        <canvas id="canvas128" width="128" height="128"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadIcon(128)">Download 128x128 PNG</button>
+        
+        <h2>64x64 Icon</h2>
+        <canvas id="canvas64" width="64" height="64"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadIcon(64)">Download 64x64 PNG</button>
+        
+        <h2>32x32 Icon</h2>
+        <canvas id="canvas32" width="32" height="32"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadIcon(32)">Download 32x32 PNG</button>
+        
+        <h2>16x16 Icon</h2>
+        <canvas id="canvas16" width="16" height="16"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadIcon(16)">Download 16x16 PNG</button>
+    </div>
+
+    <script>
+        function createGradient(ctx, size) {
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#00D4FF');
+            gradient.addColorStop(0.5, '#0099CC');
+            gradient.addColorStop(1, '#FFD700');
+            return gradient;
+        }
+
+        function createBgGradient(ctx, size) {
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#1a1a2e');
+            gradient.addColorStop(1, '#0f0f1a');
+            return gradient;
+        }
+
+        function drawIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+            
+            // 清除画布
+            ctx.clearRect(0, 0, size, size);
+            
+            // 背景圆形
+            const radius = size * 0.47;
+            const center = size / 2;
+            
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = createBgGradient(ctx, size);
+            ctx.fill();
+            
+            // 边框
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = createGradient(ctx, size);
+            ctx.lineWidth = size > 32 ? 2 : 1;
+            ctx.stroke();
+            
+            // 文字背景区域
+            const rectWidth = size * 0.7;
+            const rectHeight = size * 0.45;
+            const rectX = (size - rectWidth) / 2;
+            const rectY = size * 0.27;
+            
+            ctx.beginPath();
+            ctx.roundRect(rectX, rectY, rectWidth, rectHeight, size * 0.06);
+            ctx.fillStyle = 'rgba(0, 153, 204, 0.1)';
+            ctx.fill();
+            
+            // "one" 文字
+            ctx.fillStyle = '#00D4FF';
+            ctx.font = `bold ${size * 0.19}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('one', center, size * 0.43);
+            
+            // ".1" 文字
+            ctx.fillStyle = '#FFD700';
+            ctx.font = `bold ${size * 0.25}px Arial, sans-serif`;
+            ctx.fillText('.1', center, size * 0.62);
+            
+            // 装饰电路线条（仅在较大尺寸显示）
+            if (size >= 32) {
+                ctx.strokeStyle = createGradient(ctx, size);
+                ctx.lineWidth = size > 64 ? 1.5 : 1;
+                ctx.globalAlpha = 0.7;
+                
+                // 左侧线条
+                const leftX = size * 0.12;
+                const rightX = size * 0.88;
+                const y1 = size * 0.31;
+                const y2 = size * 0.47;
+                const y3 = size * 0.63;
+                
+                // 左侧
+                ctx.beginPath();
+                ctx.moveTo(leftX, y1);
+                ctx.lineTo(size * 0.27, y1);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(leftX, y2);
+                ctx.lineTo(size * 0.27, y2);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(leftX, y3);
+                ctx.lineTo(size * 0.27, y3);
+                ctx.stroke();
+                
+                // 右侧
+                ctx.beginPath();
+                ctx.moveTo(size * 0.73, y1);
+                ctx.lineTo(rightX, y1);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(size * 0.73, y2);
+                ctx.lineTo(rightX, y2);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(size * 0.73, y3);
+                ctx.lineTo(rightX, y3);
+                ctx.stroke();
+                
+                // 连接点
+                const pointSize = size > 64 ? 2 : 1;
+                
+                // 左侧点
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = '#00D4FF';
+                ctx.beginPath();
+                ctx.arc(size * 0.23, y1, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#0099CC';
+                ctx.beginPath();
+                ctx.arc(size * 0.23, y2, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(size * 0.23, y3, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // 右侧点
+                ctx.fillStyle = '#00D4FF';
+                ctx.beginPath();
+                ctx.arc(size * 0.77, y1, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#0099CC';
+                ctx.beginPath();
+                ctx.arc(size * 0.77, y2, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(size * 0.77, y3, pointSize, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.globalAlpha = 1;
+            }
+            
+            // 顶部和底部装饰点
+            if (size >= 32) {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(center, size * 0.14, size > 64 ? 3 : 2, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#00D4FF';
+                ctx.beginPath();
+                ctx.arc(center, size * 0.86, size > 64 ? 3 : 2, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const link = document.createElement('a');
+            link.download = `claude-code-agent-no1-icon-${size}x${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // 生成所有尺寸的图标
+        [128, 64, 32, 16].forEach(size => {
+            drawIcon(size);
+        });
+    </script>
+</body>
+</html>

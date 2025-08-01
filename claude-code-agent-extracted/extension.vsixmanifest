@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+		<Metadata>
+			<Identity Language="en-US" Id="claude-code-agent-no1" Version="2.4.0" Publisher="lkbaba" />
+			<DisplayName>Claude code agent no.1</DisplayName>
+			<Description xml:space="preserve">Claude code agent no.1 - 世界第一AI编程助手。集成SuperClaude完整功能：22个专业命令、9个认知人格、70%Token优化、企业级工作流、智能项目理解、证据驱动方法论。Windows原生支持，完整GUI体验。</Description>
+			<Tags>claude code,claude代码,superclaude,专业命令,认知人格,工作流自动化,任务管理,证据驱动,token优化,企业开发,代码解释,代码生成,代码审查,架构设计,安全分析,性能优化,copilot,claude,ai,助手,聊天机器人,聊天,anthropic,代码,编程,开发,生产力,中文,keybindings</Tags>
+			<Categories>Other,AI,Chat,Machine Learning,Snippets,Programming Languages,Education,Testing,Formatters,Linters</Categories>
+			<GalleryFlags>Public</GalleryFlags>
+			
+			<Properties>
+				<Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.94.0" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui" />
+				<Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+				
+				
+				<Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/LKbaba/Claude-code-ChatInWindows.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="https://github.com/LKbaba/Claude-code-ChatInWindows.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="https://github.com/LKbaba/Claude-code-ChatInWindows.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="https://github.com/LKbaba/Claude-code-ChatInWindows/issues" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://github.com/LKbaba/Claude-code-ChatInWindows#readme" />
+				
+				
+				<Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+				<Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free"/>
+
+				
+				
+			</Properties>
+			<License>extension/LICENSE.txt</License>
+			<Icon>extension/icon.png</Icon>
+		</Metadata>
+		<Installation>
+			<InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+		</Installation>
+		<Dependencies/>
+		<Assets>
+			<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+			<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/icon.png" Addressable="true" />
+		</Assets>
+	</PackageManifest>

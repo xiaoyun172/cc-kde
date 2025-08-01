@@ -1,0 +1,349 @@
+{
+  "name": "claude-code-agent-no1",
+  "displayName": "Claude code agent no.1",
+  "description": "Claude code agent no.1 - 世界第一AI编程助手。集成SuperClaude完整功能：22个专业命令、9个认知人格、70%Token优化、企业级工作流、智能项目理解、证据驱动方法论。Windows原生支持，完整GUI体验。",
+  "version": "2.4.0",
+  "publisher": "lkbaba",
+  "author": "lkbaba",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LKbaba/Claude-code-ChatInWindows"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other",
+    "AI",
+    "Chat",
+    "Machine Learning",
+    "Snippets",
+    "Programming Languages",
+    "Education",
+    "Testing",
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "claude code",
+    "claude代码",
+    "superclaude",
+    "专业命令",
+    "认知人格",
+    "工作流自动化",
+    "任务管理",
+    "证据驱动",
+    "token优化",
+    "企业开发",
+    "代码解释",
+    "代码生成",
+    "代码审查",
+    "架构设计",
+    "安全分析",
+    "性能优化",
+    "copilot",
+    "claude",
+    "ai",
+    "助手",
+    "聊天机器人",
+    "聊天",
+    "anthropic",
+    "代码",
+    "编程",
+    "开发",
+    "生产力",
+    "中文"
+  ],
+  "icon": "icon.png",
+  "main": "./out/extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-code-chatui.openChat",
+        "title": "Open Claude Code Chat",
+        "category": "Claude Code Chat",
+        "icon": "icon.png"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claude-code-chatui.openChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "claude-code-chatui.openChat"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "claude@1",
+          "when": "editorTextFocus"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "navigation@1",
+          "when": "true"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "claude@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "claude@1"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "navigation@1",
+          "when": "true"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "navigation@1",
+          "when": "view == workbench.explorer.fileView"
+        }
+      ],
+      "touchBar": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "editing",
+          "when": "true"
+        }
+      ],
+      "menuBar/file": [
+        {
+          "command": "claude-code-chatui.openChat",
+          "group": "1_new@1"
+        }
+      ]
+    },
+    "views": {
+      "claude-code-chatui": [
+        {
+          "id": "claude-code-chatui.chat",
+          "name": "Claude Code Chat",
+          "when": "true",
+          "icon": "icon.png",
+          "contextualTitle": "Claude Code Chat"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-code-chatui",
+          "title": "Claude Code Chat",
+          "icon": "icon.png"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Code Chat",
+      "properties": {
+        "claudeCodeChatUI.windows.gitBashPath": {
+          "type": "string",
+          "default": "C:\\Program Files\\Git\\bin\\bash.exe",
+          "description": "Path to git-bash.exe on Windows. This is required for non-WSL execution to provide a Posix-like shell environment for the Claude CLI."
+        },
+        "claudeCodeChatUI.thinking.intensity": {
+          "type": "string",
+          "enum": [
+            "think",
+            "think-hard",
+            "think-harder",
+            "ultrathink"
+          ],
+          "default": "think",
+          "description": "Thinking mode intensity level. Higher levels provide more detailed reasoning but consume more tokens."
+        },
+        "claudeCodeChatUI.mcp.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable Model Context Protocol (MCP) integration"
+        },
+        "claudeCodeChatUI.mcp.servers": {
+          "type": "array",
+          "default": [],
+          "description": "MCP server configurations",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Server name"
+              },
+              "command": {
+                "type": "string",
+                "description": "Command to start the MCP server"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Command arguments"
+              },
+              "env": {
+                "type": "object",
+                "description": "Environment variables for the MCP server"
+              }
+            },
+            "required": ["name", "command"]
+          }
+        },
+        "claudeCodeChatUI.api.useCustomAPI": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use custom API endpoint instead of official Claude account"
+        },
+        "claudeCodeChatUI.api.key": {
+          "type": "string",
+          "default": "",
+          "description": "API key for custom API endpoint (e.g., sk-ant-xxxxxxxxxx)",
+          "markdownDescription": "API key for custom API endpoint. This will be stored securely."
+        },
+        "claudeCodeChatUI.api.baseUrl": {
+          "type": "string",
+          "default": "https://api.anthropic.com",
+          "description": "Base URL for custom API endpoint (e.g., https://api.tu-zi.com)",
+          "format": "uri"
+        },
+        "claudeCodeChatUI.userRules.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable custom user rules that will be automatically applied to all conversations with Claude"
+        },
+        "claudeCodeChatUI.userRules.content": {
+          "type": "string",
+          "default": "",
+          "description": "Custom user rules content that will be prepended to every message sent to Claude",
+          "markdownDescription": "Custom user rules that will be automatically applied to all conversations. These rules will be prepended to every message you send to Claude code agent no.1.\n\nExample:\n```\nAlways respond in a professional tone.\nProvide code examples when explaining technical concepts.\nAsk clarifying questions if the request is ambiguous.\n```"
+        },
+        "claudeCodeChatUI.commands.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用专业命令系统 (/review, /analyze, /build 等)"
+        },
+        "claudeCodeChatUI.personas.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用认知人格系统，获得专业领域专家支持"
+        },
+        "claudeCodeChatUI.personas.activePersona": {
+          "type": "string",
+          "default": "",
+          "enum": ["", "architect", "security", "frontend", "backend", "performance", "qa", "analyzer", "refactorer", "mentor"],
+          "enumDescriptions": [
+            "无活跃人格",
+            "系统架构师 - 系统思维、可扩展性、架构模式",
+            "安全专家 - 威胁建模、零信任原则、OWASP合规",
+            "前端专家 - UI/UX专注、可访问性优先、现代Web标准",
+            "后端专家 - API、数据库、可靠性、服务器架构",
+            "性能专家 - 优化、性能分析、效率、可扩展性",
+            "质量保证专家 - 测试、边界情况、验证、质量指标",
+            "系统分析师 - 根因分析、基于证据的调查",
+            "重构专家 - 代码质量、可维护性、技术债务减少",
+            "技术导师 - 知识传递、学习、技能发展"
+          ],
+          "description": "活跃的认知人格，提供专业领域专家支持"
+        },
+        "claudeCodeChatUI.personas.customPersonas": {
+          "type": "array",
+          "default": [],
+          "description": "Custom user-defined personas",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the persona"
+              },
+              "name": {
+                "type": "string",
+                "description": "Display name of the persona"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the persona's expertise"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of rules for this persona"
+              }
+            },
+            "required": ["id", "name", "description", "rules"]
+          }
+        },
+        "claudeCodeChatUI.tokenOptimization.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用Token优化功能以降低成本"
+        },
+        "claudeCodeChatUI.tokenOptimization.ultraCompressed": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用超压缩模式，减少70%的Token使用"
+        },
+        "claudeCodeChatUI.taskManagement.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用高级任务管理系统"
+        },
+        "claudeCodeChatUI.taskManagement.autoDecompose": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动将复杂任务分解为子任务"
+        },
+        "claudeCodeChatUI.taskManagement.autoCheckpoints": {
+          "type": "boolean",
+          "default": true,
+          "description": "在任务执行过程中自动创建检查点"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.94.0",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.5.0",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3"
+  }
+}
